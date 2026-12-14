@@ -220,7 +220,7 @@ function sessionHtml(s, f, level) {
   const gym = isGym(s.kind);
   return `<div class="session${gym ? " tap" : ""}" style="border-left-color:${zone(level)}"${gym ? ` data-gym="1" role="button" tabindex="0"` : ""}>
     <div class="srow">${icon(iconKey(s.kind, s.race))}<div><b>${esc(s.name)}${at}</b>${s.source === "vekta" ? ` <span class="ltag coach">Coach</span>` : ""}
-    <span class="small muted">${dur(s.hours)}${s.load ? ` · load ${s.source === "vekta" ? "~" : ""}${Math.round(s.load)}` : ""}</span></div>${gym ? `<span class="chev">Exercises ›</span>` : ""}</div>
+    <span class="small muted">${s.hours ? dur(s.hours) : ""}${s.hours && s.load ? " · " : ""}${s.load ? `load ${s.source === "vekta" ? "~" : ""}${Math.round(s.load)}` : ""}</span></div>${gym ? `<span class="chev">Exercises ›</span>` : ""}</div>
     ${s.description ? `<div class="small coach-notes">${esc(s.description).replace(/\n/g, "<br>")}</div>` : ""}${fuel}</div>`;
 }
 
