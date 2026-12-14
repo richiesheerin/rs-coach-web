@@ -216,7 +216,7 @@ const emptyState = () => `${LOGO}<div class="empty">${settings.github
 function sessionHtml(s, f, level) {
   const at = s.start ? ` at ${s.start.slice(11, 16)}` : "";
   const fuel = f && f.hi
-    ? `<div class="small" style="margin-top:6px">${s.kind.includes("Ride") ? "On the bike" : "During"}: ${f.lo}–${f.hi} g/h${f.total ? ` (~${f.total} g total)` : ""}. ${esc(f.note)}.</div>` : "";
+    ? `<div class="small" style="margin-top:6px">${s.kind.includes("Ride") ? "On the bike" : "During"}: ${f.lo === f.hi ? f.lo : `${f.lo}–${f.hi}`} g/h${f.coach ? " (coach)" : ""}${f.total ? ` (~${f.total} g total)` : ""}. ${esc(f.note)}.</div>` : "";
   const gym = isGym(s.kind);
   return `<div class="session${gym ? " tap" : ""}" style="border-left-color:${zone(level)}"${gym ? ` data-gym="1" role="button" tabindex="0"` : ""}>
     <div class="srow">${icon(iconKey(s.kind, s.race))}<div><b>${esc(s.name)}${at}</b>${s.source === "vekta" ? ` <span class="ltag coach">Coach</span>` : ""}
@@ -366,7 +366,7 @@ function todayFuel() {
   const t = isoToday(), d = [report.today, ...(report.days || [])].find((x) => x && x.day === t);
   if (!d) return "";
   const fuel = d.sessions.map((s, i) => [s, d.fuel[i]]).filter(([, f]) => f && f.hi)
-    .map(([s, f]) => `<p class="small" style="margin:6px 0 0"><b>${esc(s.name)}:</b> ${s.kind.includes("Ride") ? "on the bike" : "during"} ${f.lo}–${f.hi} g/h${f.total ? ` (~${f.total} g total)` : ""}.</p>`).join("");
+    .map(([s, f]) => `<p class="small" style="margin:6px 0 0"><b>${esc(s.name)}:</b> ${s.kind.includes("Ride") ? "on the bike" : "during"} ${f.lo === f.hi ? f.lo : `${f.lo}–${f.hi}`} g/h${f.coach ? " (coach)" : ""}${f.total ? ` (~${f.total} g total)` : ""}.</p>`).join("");
   const eaten = foodLog(d.day).reduce((s, r) => s + (r.carbs_g || 0), 0);
   return foldCard("fuel-today", `<h2>Fuel today</h2><div class="big">${rng(d.carbs)} g carbs</div>${zbar(d.level)}
     <div class="tier" style="color:${zone(d.level)}">${esc(d.tier)} day · ${d.protein} g protein${eaten ? ` · ${eaten} g eaten` : ""}</div>`,
