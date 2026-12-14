@@ -431,3 +431,7 @@ table.rows.dur td:last-child { text-align: right; }
 #l-text { width: 100%; font: inherit; font-size: 14px; }
 table.rows.labs-preview td { font-size: 13px; padding: 3px 0; text-align: left; }
 table.rows.labs-preview td:last-child { text-align: right; }
+
+/* Workouts from the coach on Vekta */
+.ltag.coach { color: var(--z2); border: 1px solid var(--z2); border-radius: 4px; padding: 0 4px; vertical-align: 1px; }
+.coach-notes { margin-top: 6px; color: var(--muted, #666); line-height: 1.35; }

@@ -1,1 +1,1 @@
-window.APP_BUILD = { build: "web", sha: "791187d", date: "2026-11-07", kind: "web" };
+window.APP_BUILD = { build: "web", sha: "d012810", date: "2026-12-14", kind: "web" };

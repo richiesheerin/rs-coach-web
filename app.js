@@ -219,8 +219,9 @@ function sessionHtml(s, f, level) {
     ? `<div class="small" style="margin-top:6px">${s.kind.includes("Ride") ? "On the bike" : "During"}: ${f.lo}–${f.hi} g/h${f.total ? ` (~${f.total} g total)` : ""}. ${esc(f.note)}.</div>` : "";
   const gym = isGym(s.kind);
   return `<div class="session${gym ? " tap" : ""}" style="border-left-color:${zone(level)}"${gym ? ` data-gym="1" role="button" tabindex="0"` : ""}>
-    <div class="srow">${icon(iconKey(s.kind, s.race))}<div><b>${esc(s.name)}${at}</b>
-    <span class="small muted">${dur(s.hours)}${s.load ? ` · load ${Math.round(s.load)}` : ""}</span></div>${gym ? `<span class="chev">Exercises ›</span>` : ""}</div>${fuel}</div>`;
+    <div class="srow">${icon(iconKey(s.kind, s.race))}<div><b>${esc(s.name)}${at}</b>${s.source === "vekta" ? ` <span class="ltag coach">Coach</span>` : ""}
+    <span class="small muted">${dur(s.hours)}${s.load ? ` · load ${s.source === "vekta" ? "~" : ""}${Math.round(s.load)}` : ""}</span></div>${gym ? `<span class="chev">Exercises ›</span>` : ""}</div>
+    ${s.description ? `<div class="small coach-notes">${esc(s.description).replace(/\n/g, "<br>")}</div>` : ""}${fuel}</div>`;
 }
 
 function notesHtml(d) {
@@ -996,6 +997,8 @@ few bullets, no headings, no greetings. If the data doesn't cover something, say
 Your tools each show ${n} a card they must tap to confirm, so nothing changes until they do:
 - propose_plan_changes edits their intervals.icu calendar for the next 4 weeks: add sessions, change or move them, or remove them. \
 Planned sessions are in report.days[].sessions[] with their event id; calendar notes are in report.days[].notes[]. \
+Sessions with source "vekta" are prescribed by their human coach in Vekta: you can't change or remove those (the tool will refuse), \
+so help them carry them out, and if one looks wrong for their recovery or health, say so and suggest they message their coach. \
 Add anything they'll train or race in (a track meet, group ride, parkrun) as a WORKOUT or RACE_A/B/C with a type and your best \
 estimate of minutes and load, even if details are TBC, so their fuelling counts it; use NOTE only for reminders that aren't \
 training. You can turn an existing note into a session with update (category, type, minutes, load). Use it when they ask for a change or agrees to one you \
